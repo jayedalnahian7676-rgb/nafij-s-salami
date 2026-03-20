@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Payment Demo</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #e2136e;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      background: #e2136e;
+      color: white;
+      font-size: 16px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .small {
+      font-size: 12px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="home">
+  <h2>💸 Salami Demo</h2>
+
+  <button onclick="openScreen('salami')">Salami Pathan</button>
+  <button onclick="openScreen('recharge')">Mobile Recharge</button>
+
+  <p class="small">⚠ Demo only – no real transaction</p>
+</div>
+
+<div class="container hidden" id="dashboard">
+  <h2 id="title"></h2>
+
+  <div class="card">
+    <input type="text" placeholder="Enter Number" id="number"/>
+    <input type="number" placeholder="Amount" id="amount"/>
+
+    <button onclick="sendMoney()">Send</button>
+  </div>
+</div>
+
+<div class="container hidden" id="loading">
+  <h2>Processing...</h2>
+</div>
+
+<div class="container hidden" id="success">
+  <h2>✅ সফল হয়েছে</h2>
+  <p>Transaction Complete (Demo)</p>
+</div>
+
+<script>
+  function openScreen(type) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    document.getElementById("title").innerText =
+      type === "salami" ? "Send Salami" : "Mobile Recharge";
+  }
+
+  function sendMoney() {
+    document.getElementById("dashboard").classList.add("hidden");
+    document.getElementById("loading").classList.remove("hidden");
+
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden");
+      document.getElementById("success").classList.remove("hidden");
+    }, 2000);
+  }
+</script>
+
+</body>
+</html>
